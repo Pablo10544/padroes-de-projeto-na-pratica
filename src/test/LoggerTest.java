@@ -18,13 +18,13 @@ public class LoggerTest
     public void guardarErro(){
         logger.LogarErro("erro");
         assertEquals("erro\n",logger.getLogErros());
-        assertEquals(logger.getQuantidadeErros(),1);
+        assertEquals(1,logger.getQuantidadeErros());
     }
     @Test
     public void guardarAviso(){
         logger.LogarAviso("aviso");
         assertEquals("aviso\n",logger.getLogAvisos());
-        assertEquals(logger.getQuantidadeAvisos(),1);
+        assertEquals(1,logger.getQuantidadeAvisos());
     }
     @Test
     public void LimparLogs(){
