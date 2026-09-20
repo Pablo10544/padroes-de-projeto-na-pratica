@@ -15,24 +15,16 @@ public class LoggerTest
          logger.LimparLogs();
     }
     @Test
-    public void somarUmNosErros(){
-        logger.LogarErro("erro");
-        assertEquals(logger.getQuantidadeErros(),1);
-    }
-    @Test
     public void guardarErro(){
         logger.LogarErro("erro");
         assertEquals("erro\n",logger.getLogErros());
-    }
-    @Test
-    public void somarUmNosAviso(){
-        logger.LogarAviso("aviso");
-        assertEquals(logger.getQuantidadeAvisos(),1);
+        assertEquals(logger.getQuantidadeErros(),1);
     }
     @Test
     public void guardarAviso(){
         logger.LogarAviso("aviso");
         assertEquals("aviso\n",logger.getLogAvisos());
+        assertEquals(logger.getQuantidadeAvisos(),1);
     }
     @Test
     public void LimparLogs(){
