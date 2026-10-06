@@ -1,0 +1,110 @@
+@startuml
+title Integração de padrões: Singleton, Abstract Factory, Factory Method e Bridge
+
+skinparam classAttributeIconSize 0
+hide empty members
+
+class Cliente {
+  - contrato: IContrato
+  - procuracao: IProcuracao
+  + Cliente(fabrica: IFabricaAbstrata)
+  + obterContrato(): String
+  + cancelarContrato(): String
+}
+
+interface IFabricaAbstrata {
+  + criarContrato(): IContrato
+  + criarProcuracao(): IProcuracao
+}
+
+class FabricaPF {
+  - {static} instancia: FabricaPF
+  - FabricaPF()
+  + {static} getInstance(): FabricaPF
+  + criarContrato(): IContrato
+  + criarProcuracao(): IProcuracao
+}
+
+class FabricaPJ {
+  - {static} instancia: FabricaPJ
+  - FabricaPJ()
+  + {static} getInstance(): FabricaPJ
+  + criarContrato(): IContrato
+  + criarProcuracao(): IProcuracao
+}
+
+class FactoryMethod {
+  + {static} obterFabrica(tipo: String): IFabricaAbstrata
+}
+
+interface IContrato {
+  + emitir(): String
+}
+
+class ContratoPF {
+  - implementacao: ContratoImplementacao
+  + ContratoPF()
+  + ContratoPF(implementacao: ContratoImplementacao)
+  + emitir(): String
+}
+
+class ContratoPJ {
+  - implementacao: ContratoImplementacao
+  + ContratoPJ()
+  + ContratoPJ(implementacao: ContratoImplementacao)
+  + emitir(): String
+}
+
+interface ContratoImplementacao {
+  + gerarContrato(): String
+  + obterTipo(): String
+}
+
+class ContratoImplementacaoPF {
+  + gerarContrato(): String
+  + obterTipo(): String
+}
+
+class ContratoImplementacaoPJ {
+  + gerarContrato(): String
+  + obterTipo(): String
+}
+
+interface IProcuracao {
+  + emitir(): String
+}
+
+class ProcuracaoPF {
+  + emitir(): String
+}
+
+class ProcuracaoPJ {
+  + emitir(): String
+}
+
+FabricaPF ..|> IFabricaAbstrata
+FabricaPJ ..|> IFabricaAbstrata
+FactoryMethod ..> IFabricaAbstrata
+FactoryMethod ..> FabricaPF
+FactoryMethod ..> FabricaPJ
+
+Cliente "1" --> "1" IContrato
+Cliente "1" --> "1" IProcuracao
+Cliente ..> IFabricaAbstrata
+
+FabricaPF ..> ContratoPF
+FabricaPF ..> ProcuracaoPF
+FabricaPJ ..> ContratoPJ
+FabricaPJ ..> ProcuracaoPJ
+
+ContratoPF ..|> IContrato
+ContratoPJ ..|> IContrato
+ContratoPF "1" --> "1" ContratoImplementacao
+ContratoPJ "1" --> "1" ContratoImplementacao
+ContratoImplementacaoPF ..|> ContratoImplementacao
+ContratoImplementacaoPJ ..|> ContratoImplementacao
+
+ProcuracaoPF ..|> IProcuracao
+ProcuracaoPJ ..|> IProcuracao
+
+@enduml
