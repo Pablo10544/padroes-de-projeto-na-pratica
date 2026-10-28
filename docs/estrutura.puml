@@ -1,0 +1,57 @@
+@startuml
+title Chain of Responsibility - Aprovação de despesas
+skinparam classAttributeIconSize 0
+
+abstract class Aprovador <<Handler>> {
+  - limite : BigDecimal
+  - proximo : Aprovador
+  # Aprovador(limite : BigDecimal, proximo : Aprovador)
+  + aprovar(despesa : Despesa) : ResultadoAprovacao
+  {abstract} # getResultado() : ResultadoAprovacao
+}
+class Supervisor <<ConcreteHandler>> {
+  + Supervisor(proximo : Aprovador)
+  # getResultado() : ResultadoAprovacao
+}
+class Gerente <<ConcreteHandler>> {
+  + Gerente(proximo : Aprovador)
+  # getResultado() : ResultadoAprovacao
+}
+class Diretor <<ConcreteHandler>> {
+  + Diretor(proximo : Aprovador)
+  # getResultado() : ResultadoAprovacao
+}
+class Despesa <<Request>> {
+  - valor : BigDecimal
+  + Despesa(valor : BigDecimal)
+  + getValor() : BigDecimal
+}
+enum ResultadoAprovacao {
+  APROVADA_PELO_SUPERVISOR
+  APROVADA_PELO_GERENTE
+  APROVADA_PELO_DIRETOR
+  NAO_APROVADA
+}
+class AprovadorTest <<Client>>
+
+Aprovador <|-- Supervisor
+Aprovador <|-- Gerente
+Aprovador <|-- Diretor
+Aprovador "0..*" --> "0..1" Aprovador : proximo
+Aprovador ..> Despesa : recebe
+Aprovador ..> ResultadoAprovacao : retorna
+AprovadorTest ..> Supervisor : monta a cadeia
+AprovadorTest ..> Gerente
+AprovadorTest ..> Diretor
+AprovadorTest ..> Despesa : cria a solicitação
+AprovadorTest ..> Aprovador : solicita aprovação
+
+note bottom of Supervisor : Limite inclusivo: R$ 1.000,00
+note bottom of Gerente : Limite inclusivo: R$ 5.000,00
+note bottom of Diretor : Limite inclusivo: R$ 20.000,00
+note top of Aprovador
+  Se o valor exceder o limite, delega ao próximo.
+  Sem próximo, retorna NAO_APROVADA.
+  Ao aprovar, encerra o processamento.
+end note
+@enduml
