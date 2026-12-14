@@ -14,7 +14,7 @@ Coleção de exemplos Java dos 23 padrões GoF, com uma variação de Visitor e 
 | [`Command`](Command/) | [Command](#command) |
 | [`Composite`](Composite/) | [Composite](#composite) |
 | [`Decorator`](Decorator/) | [Decorator](#decorator) |
-| [`Fa-ade`](Fa-ade/) | [Facade](#facade) |
+| [`Facade`](Facade/) | [Facade](#facade) |
 | [`FactoryMethod`](FactoryMethod/) | [Factory Method](#factory-method) |
 | [`Flyweight`](Flyweight/) | [Flyweight](#flyweight) |
 | [`ImprovedVisitor`](ImprovedVisitor/) | [Visitor com múltiplos formatos](#visitor-com-múltiplos-formatos) |
