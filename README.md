@@ -1,6 +1,6 @@
 # Padrões de Projeto na Prática
 
-Coleção de exemplos Java dos 23 padrões GoF, com uma variação de Visitor e quatro projetos de integração. Cada projeto tem uma pasta na raiz e pode ser aberto separadamente.
+Coleção de exemplos Java dos 23 padrões GoF, com uma variação de Visitor e cinco projetos de integração. Cada projeto tem uma pasta na raiz e pode ser aberto separadamente.
 
 ## Exemplos de padrões
 
@@ -428,10 +428,11 @@ classDiagram
 
 | Projeto | Diagrama |
 | --- | --- |
-| [`IntegracaoDePadroes2`](IntegracaoDePadroes2/) | [Integração de frete](#integração-de-frete) |
-| [`IntegracaoObserverState`](IntegracaoObserverState/) | [Integração de Observer e State](#integração-de-observer-e-state) |
-| [`IntegracaoPadraoComBridge`](IntegracaoPadraoComBridge/) | [Integração de fábricas com Bridge](#integração-de-fábricas-com-bridge) |
-| [`Singleton-Factory-Method-Abstract-Factory`](Singleton-Factory-Method-Abstract-Factory/) | [Integração de Singleton e fábricas](#integração-de-singleton-e-fábricas) |
+| [`IntegracaoDePadroes-01`](IntegracaoDePadroes-01/) | [Integração de frete](#integração-de-frete) |
+| [`IntegracaoDePadroes-02`](IntegracaoDePadroes-02/) | [Integração de Observer e State](#integração-de-observer-e-state) |
+| [`IntegracaoDePadroes-03`](IntegracaoDePadroes-03/) | [Integração de fábricas com Bridge](#integração-de-fábricas-com-bridge) |
+| [`IntegracaoDePadroes-04`](IntegracaoDePadroes-04/) | [Integração de Singleton e fábricas](#integração-de-singleton-e-fábricas) |
+| [`IntegracaoDePadroes-05`](IntegracaoDePadroes-05/) | [Integração de padrões no marketplace de delivery](#integração-de-padrões-no-marketplace-de-delivery) |
 
 ### Integração de frete
 
@@ -549,4 +550,22 @@ classDiagram
     IContrato <|.. ContratoPJ
     IProcuracao <|.. ProcuracaoPF
     IProcuracao <|.. ProcuracaoPJ
+```
+
+### Integração de padrões no marketplace de delivery
+
+O checkout coordena a validação, o pagamento e a entrega. O pedido publica as mudanças de estado para a central que coordena estoque, despacho e notificações.
+
+```mermaid
+flowchart TD
+    Carrinho --> CheckoutFacade
+    CheckoutFacade --> Pedido
+    CheckoutFacade --> ProcessadorPedido
+    ProcessadorPedido --> ValidadorPedido
+    ProcessadorPedido --> GatewayPagamento
+    ProcessadorPedido --> CentralOperacoes
+    Pedido -->|"notifica mudanças de estado"| CentralOperacoes
+    CentralOperacoes --> EstoqueService
+    CentralOperacoes --> EntregaService
+    CentralOperacoes --> NotificacaoService
 ```
